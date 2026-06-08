@@ -23,7 +23,7 @@ public class Category {
     private String description;
     private String icon;
     @Column(nullable = false)
-    private Boolean isDelete;
+    private Boolean isDelete = false;
 
     @ManyToOne
     private Category parentCategory;

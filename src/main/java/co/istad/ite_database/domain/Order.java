@@ -30,7 +30,7 @@ public class Order {
     @Column(nullable = false)
     private LocalDateTime orderedAt;
     @Column(nullable = false)
-    private Boolean isDeleted;
+    private Boolean isDeleted = false;
 
 
     @OneToMany(mappedBy = ("order"))

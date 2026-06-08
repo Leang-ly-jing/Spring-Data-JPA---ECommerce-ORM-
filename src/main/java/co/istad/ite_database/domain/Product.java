@@ -48,7 +48,7 @@ public class Product {
     private Boolean isAvailable;
 
     @Column(nullable = false)
-    private Boolean isDeleted;
+    private Boolean isDeleted = false;
 
     @ManyToOne
     private Category category;
