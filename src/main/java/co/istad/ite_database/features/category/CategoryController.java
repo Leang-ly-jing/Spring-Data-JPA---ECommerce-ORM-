@@ -1,9 +1,8 @@
-package co.istad.ite_database.controller;
+package co.istad.ite_database.features.category;
 
-import co.istad.ite_database.dto.CategoryResponse;
-import co.istad.ite_database.dto.CreateCategoryRequest;
-import co.istad.ite_database.dto.UpdateCategoryRequest;
-import co.istad.ite_database.service.CategoryService;
+import co.istad.ite_database.features.category.dto.CategoryResponse;
+import co.istad.ite_database.features.category.dto.CreateCategoryRequest;
+import co.istad.ite_database.features.category.dto.UpdateCategoryRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

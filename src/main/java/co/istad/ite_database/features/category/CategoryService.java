@@ -1,8 +1,8 @@
-package co.istad.ite_database.service;
+package co.istad.ite_database.features.category;
 
-import co.istad.ite_database.dto.CategoryResponse;
-import co.istad.ite_database.dto.CreateCategoryRequest;
-import co.istad.ite_database.dto.UpdateCategoryRequest;
+import co.istad.ite_database.features.category.dto.CategoryResponse;
+import co.istad.ite_database.features.category.dto.CreateCategoryRequest;
+import co.istad.ite_database.features.category.dto.UpdateCategoryRequest;
 import org.springframework.data.domain.Page;
 
 public interface CategoryService {

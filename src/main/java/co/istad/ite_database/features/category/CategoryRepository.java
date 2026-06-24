@@ -1,6 +1,5 @@
-package co.istad.ite_database.repository;
+package co.istad.ite_database.features.category;
 
-import co.istad.ite_database.domain.Category;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

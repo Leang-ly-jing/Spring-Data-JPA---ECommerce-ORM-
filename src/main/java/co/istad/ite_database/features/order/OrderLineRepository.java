@@ -1,6 +1,5 @@
-package co.istad.ite_database.repository;
+package co.istad.ite_database.features.order;
 
-import co.istad.ite_database.domain.OrderLine;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface OrderLineRepository extends JpaRepository<OrderLine,Integer> {

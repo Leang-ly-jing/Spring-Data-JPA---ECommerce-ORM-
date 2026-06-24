@@ -1,8 +1,10 @@
-package co.istad.ite_database.domain;
+package co.istad.ite_database.features.product;
 
 import java.math.BigDecimal;
 import java.util.List;
 
+import co.istad.ite_database.features.order.OrderLine;
+import co.istad.ite_database.features.category.Category;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

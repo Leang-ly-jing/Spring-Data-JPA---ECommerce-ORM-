@@ -1,4 +1,4 @@
-package co.istad.ite_database.dto;
+package co.istad.ite_database.features.category.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;

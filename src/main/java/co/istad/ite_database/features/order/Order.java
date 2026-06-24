@@ -1,4 +1,4 @@
-package co.istad.ite_database.domain;
+package co.istad.ite_database.features.order;
 
 import jakarta.persistence.*;
 import lombok.Getter;

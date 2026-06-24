@@ -1,5 +1,6 @@
-package co.istad.ite_database.domain;
+package co.istad.ite_database.features.order;
 
+import co.istad.ite_database.features.product.Product;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

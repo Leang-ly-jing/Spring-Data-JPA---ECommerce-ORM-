@@ -1,7 +1,9 @@
-package co.istad.ite_database.repository;
+package co.istad.ite_database.features.product;
 
-import co.istad.ite_database.domain.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ProductRepository extends JpaRepository<Product,Integer> {
+
+    Boolean existsByName(String name);
+
 }

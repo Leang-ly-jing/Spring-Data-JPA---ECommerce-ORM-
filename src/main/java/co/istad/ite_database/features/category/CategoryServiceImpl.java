@@ -1,12 +1,8 @@
-package co.istad.ite_database.service.impl;
+package co.istad.ite_database.features.category;
 
-import co.istad.ite_database.domain.Category;
-import co.istad.ite_database.dto.CategoryResponse;
-import co.istad.ite_database.dto.CreateCategoryRequest;
-import co.istad.ite_database.dto.UpdateCategoryRequest;
-import co.istad.ite_database.mapper.CategoryMapper;
-import co.istad.ite_database.repository.CategoryRepository;
-import co.istad.ite_database.service.CategoryService;
+import co.istad.ite_database.features.category.dto.CategoryResponse;
+import co.istad.ite_database.features.category.dto.CreateCategoryRequest;
+import co.istad.ite_database.features.category.dto.UpdateCategoryRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -23,10 +19,6 @@ import org.springframework.web.server.ResponseStatusException;
 public class CategoryServiceImpl implements CategoryService {
     private final CategoryRepository categoryRepository;
     private final CategoryMapper categoryMapper;
-
-
-
-
     @Override
     public CategoryResponse createNewCategory(CreateCategoryRequest createCategoryRequest) {
 
@@ -54,6 +46,7 @@ public class CategoryServiceImpl implements CategoryService {
         category = categoryRepository.save(category);
 
         return  categoryMapper.mapCategoryToCategoryResponse(category);
+
     }
 
     @Override

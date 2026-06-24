@@ -1,4 +1,4 @@
-package co.istad.ite_database.dto;
+package co.istad.ite_database.features.category.dto;
 
 public record UpdateCategoryRequest (
         String name,
