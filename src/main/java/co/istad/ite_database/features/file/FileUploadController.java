@@ -1,7 +1,9 @@
 package co.istad.ite_database.features.file;
 
+import co.istad.ite_database.features.category.dto.CategoryResponse;
 import co.istad.ite_database.features.file.dto.FileUploadResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -20,11 +22,30 @@ public class FileUploadController {
         return fileUploadService.upload(file);
     }
 
+//    @ResponseStatus(HttpStatus.CREATED)
+//    @PostMapping("/multiple")
+//    public List<FileUploadResponse> uploadMultiple(@RequestPart MultipartFile[] files) {
+//        return fileUploadService.uploadMultiple(files);
+//    }
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/multiple")
-    public List<FileUploadResponse> uploadMultiple(@RequestPart MultipartFile[] files) {
+    public List<FileUploadResponse> uploadMultiple(@RequestPart List<MultipartFile> files) {
         return fileUploadService.uploadMultiple(files);
     }
+
+    @GetMapping
+    public Page<FileUploadResponse> findAll(
+            @RequestParam(required = false, defaultValue = "0") Integer pageNumber,
+            @RequestParam(required = false, defaultValue = "25") Integer pageSize) {
+        return fileUploadService.findAll(pageNumber, pageSize);
+    }
+
+    @GetMapping("/{name}")
+    public FileUploadResponse findByName(@PathVariable String name) {
+        return fileUploadService.findByName(name);
+    }
+
+
 
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{name}")

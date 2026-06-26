@@ -33,6 +33,6 @@ public class Order {
     private Boolean isDeleted = false;
 
 
-    @OneToMany(mappedBy = ("order"))
+    @OneToMany(mappedBy = "order", cascade = CascadeType.PERSIST, orphanRemoval = true)
     private List<OrderLine> orderLines;
 }

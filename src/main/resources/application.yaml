@@ -18,5 +18,9 @@ spring:
     url: ${URL}
     username: ${USERNAME}
     password: ${PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
 
 
