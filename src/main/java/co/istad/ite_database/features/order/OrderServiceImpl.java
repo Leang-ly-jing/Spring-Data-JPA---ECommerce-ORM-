@@ -4,6 +4,7 @@ import co.istad.ite_database.features.order.dto.CreateOrderRequest;
 import co.istad.ite_database.features.order.dto.OrderResponse;
 import co.istad.ite_database.features.product.Product;
 import co.istad.ite_database.features.product.ProductRepository;
+import co.istad.ite_database.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -12,6 +13,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -102,7 +106,7 @@ public class OrderServiceImpl implements OrderService{
 
 
 
-         order.setCustomerId("ISTAD");
+        order.setCustomerId(SecurityUtils.extractUserId());
 
          order.setOrderLines(orderLines);
          order.setOrderedAt(LocalDateTime.now());
