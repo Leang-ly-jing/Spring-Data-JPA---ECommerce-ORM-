@@ -3,7 +3,7 @@ package co.istad.ite_database.features.auth;
 import co.istad.ite_database.features.auth.dto.RegisterRequest;
 import co.istad.ite_database.features.auth.dto.RegisterResponse;
 
-import co.istad.ite_database.features.auth.dto.Role;
+import co.istad.ite_database.features.auth.dto.RoleEnum;
 import co.istad.ite_database.features.userProfile.UserProfile;
 import co.istad.ite_database.features.userProfile.UserProfileRepository;
 import co.istad.ite_database.security.KeycloakAdminClientProps;
@@ -80,34 +80,35 @@ public class AuthServiceImpl implements AuthService {
                         .getFirst();
                 log.info("Created user: {}", createdUser.getId());
 
-
-
-
-                //send verify email
                 UserResource userResource = keycloak.realm(
                                 props.getTargetRealm())
                         .users()
                         .get(createdUser.getId());
-                userResource.sendVerifyEmail();
+
+
+
+
+                // Save user profile
+                UserProfile userProfile = new UserProfile();
+                userProfile.setUserId(createdUser.getId());
+                userProfileRepository.save(userProfile);
 
                 //assign role (USER AND CUSTOMER)
                 RolesResource rolesResource = keycloak.realm(
                         props.getTargetRealm()
                 ).roles();
                 RoleRepresentation roleUserRepresentation = rolesResource
-                        .get(Role.USER.name()).toRepresentation();
+                        .get(RoleEnum.USER.name()).toRepresentation();
                 RoleRepresentation roleCustomerRepresentation = rolesResource
-                        .get(Role.CUSTOMER.name()).toRepresentation();
+                        .get(RoleEnum.CUSTOMER.name()).toRepresentation();
                 userResource.roles()
                         .realmLevel()
                         .add(
                                 List.of(roleUserRepresentation, roleCustomerRepresentation)
                         );
 
-                // Save user profile
-                UserProfile userProfile = new UserProfile();
-                userProfile.setUserId(createdUser.getId());
-                userProfileRepository.save(userProfile);
+                //send verify email
+                userResource.sendVerifyEmail();
 
                 return authMapper.mapUserRepresentaionToRegisterResponse(createdUser);
             } else if (response.getStatus() == HttpStatus.CONFLICT.value()) {
